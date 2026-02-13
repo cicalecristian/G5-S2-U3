@@ -10,6 +10,8 @@ function Details() {
   const [forecast, setForecast] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [forecastData, setForecastData] = useState(null)
+
   const apiKey = "27bc112bd85dc851f4b5f450deca9c0c"
 
   useEffect(() => {
@@ -23,9 +25,11 @@ function Details() {
         const res = await fetch(
           `https://api.openweathermap.org/data/2.5/forecast?q=${weather.name},${weather.sys.country}&appid=${apiKey}&units=metric`,
         )
-        if (!res.ok) throw new Error("Forecast non trovato")
+        if (!res.ok) throw new Error("Forecast not found")
 
         const data = await res.json()
+        setForecastData(data)
+        console.log(data)
 
         const dailyForecast = []
         const seenDates = new Set()
@@ -89,10 +93,8 @@ function Details() {
           </Card.Text>
         </Card.Body>
       </Card>
-
       {loading && <Spinner animation="border" className="my-3" />}
-      {error && <Alert variant="danger">{error}</Alert>}
-
+      {error && <Alert className="text-light bg-danger px-4">{error}</Alert>}
       {forecast.length > 0 && (
         <Card
           className="text-center shadow rounded-5 mb-4 w-100"
@@ -115,6 +117,33 @@ function Details() {
                 </Card.Text>
               )
             })}
+          </Card.Body>
+        </Card>
+      )}
+
+      {forecastData?.city && (
+        <Card
+          className="text-center shadow rounded-5 mb-4 w-100"
+          style={{
+            maxWidth: "400px",
+            background:
+              "linear-gradient(to bottom right, rgba(255,255,255,0.15), rgba(255,255,255,0.05))",
+            backdropFilter: "blur(15px)",
+          }}
+        >
+          <Card.Body className="d-flex flex-column gap-2">
+            <Card.Title className="fs-5">Additional details</Card.Title>
+            <Card.Text className="d-flex flex-column gap-2">
+              <span>
+                <strong>Population:</strong> {forecastData.city.population}
+              </span>
+              <span>
+                <strong>Lat:</strong> {forecastData.city.coord.lat}
+              </span>
+              <span>
+                <strong>Lon:</strong> {forecastData.city.coord.lon}
+              </span>
+            </Card.Text>
           </Card.Body>
         </Card>
       )}

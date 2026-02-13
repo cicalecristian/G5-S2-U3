@@ -24,6 +24,8 @@ function Home() {
       )
       if (!res.ok) throw new Error("City not found")
       const data = await res.json()
+      console.log(data)
+
       setWeather(data)
     } catch (err) {
       setWeather(null)

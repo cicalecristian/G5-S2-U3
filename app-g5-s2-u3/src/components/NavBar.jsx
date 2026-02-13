@@ -38,7 +38,7 @@ function NavBar({ query, setQuery, onSearch }) {
               Home
             </Link>
             <Link
-              to="#"
+              to="/"
               className="nav-link"
               onClick={() => setExpanded(false)}
             >
