@@ -73,7 +73,7 @@ function Details() {
         style={{
           maxWidth: "400px",
           background:
-            "linear-gradient(to bottom right, rgba(255,255,255,0.25), rgba(255,255,255,0.05))",
+            "linear-gradient(to bottom right, rgba(255,255,255,0.75), rgba(255, 255, 255, 0.75))",
           backdropFilter: "blur(15px)",
         }}
       >
@@ -101,7 +101,7 @@ function Details() {
           style={{
             maxWidth: "400px",
             background:
-              "linear-gradient(to bottom right, rgba(255,255,255,0.15), rgba(255,255,255,0.05))",
+              "linear-gradient(to bottom right,  rgba(255,255,255,0.75), rgba(255, 255, 255, 0.75))",
             backdropFilter: "blur(15px)",
           }}
         >
@@ -127,7 +127,7 @@ function Details() {
           style={{
             maxWidth: "400px",
             background:
-              "linear-gradient(to bottom right, rgba(255,255,255,0.15), rgba(255,255,255,0.05))",
+              "linear-gradient(to bottom right,  rgba(255,255,255,0.75), rgba(255, 255, 255, 0.75))",
             backdropFilter: "blur(15px)",
           }}
         >

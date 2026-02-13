@@ -52,7 +52,7 @@ function Home() {
             style={{
               maxWidth: "400px",
               background:
-                "linear-gradient(to bottom right, rgba(255,255,255,0.25), rgba(255,255,255,0.05))",
+                "linear-gradient(to bottom right, rgba(255,255,255,0.75), rgba(255, 255, 255, 0.75))",
               backdropFilter: "blur(15px)",
             }}
           >
@@ -63,7 +63,7 @@ function Home() {
               <Card.Subtitle className="mb-2 text-muted">
                 {weather.weather[0].description}
               </Card.Subtitle>
-              <Card.Text className="d-flex flex-column gap-2">
+              <Card.Text className="d-flex flex-column gap-2 fw-semibold">
                 <span>Temperature: {weather.main.temp}°C</span>
                 <span>
                   Min: {weather.main.temp_min}°C, Max: {weather.main.temp_max}°C
